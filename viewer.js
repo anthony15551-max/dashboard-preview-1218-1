@@ -1,5 +1,4 @@
-async function downloadDashboard(status) {
-  const asset = './dashboard-1218.1.bin';
+async function downloadEncrypted(asset, status, message) {
   const chunkSize = 512 * 1024;
   const fetchChunk = (start, end) => fetch(asset, {
     credentials: 'omit',
@@ -20,7 +19,7 @@ async function downloadDashboard(status) {
     if (chunk.length !== end - start + 1) throw new Error('Incomplete dashboard response');
     result.set(chunk, start);
     received += chunk.length;
-    status.textContent = '正在下载加密看板… ' + Math.floor(100 * received / total) + '%';
+    status.textContent = message + ' ' + Math.floor(100 * received / total) + '%';
   };
   const pending = [write(first, 0, Number(range[1]))];
   for (let start = Number(range[1]) + 1; start < total; start += chunkSize) {
@@ -43,9 +42,13 @@ async function openDashboard() {
   try {
     const rawKey = Uint8Array.from(atob(shareKey.replace(/-/g, '+').replace(/_/g, '/') + '='), char => char.charCodeAt(0));
     const key = await crypto.subtle.importKey('raw', rawKey, { name: 'AES-GCM' }, false, ['decrypt']);
-    const encrypted = await downloadDashboard(status);
-    const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
-    const html = await new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    const decrypt = async (asset, indicator, message) => {
+      const encrypted = await downloadEncrypted(asset, indicator, message);
+      const data = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: encrypted.subarray(0, 12) }, key, encrypted.subarray(12));
+      return new Response(new Blob([data]).stream().pipeThrough(new DecompressionStream('gzip'))).text();
+    };
+    const html = await decrypt('./core-1218.1.bin', status, '正在下载加密看板…');
+    window.loadHostedPraise = indicator => decrypt('./praise-1218.1.bin', indicator, '正在载入点赞墙…').then(JSON.parse);
 
     const frame = document.querySelector('#dashboard');
     // The loaded HTML retains its original script, styles and related offline modules.
