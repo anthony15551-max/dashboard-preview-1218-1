@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="referrer" content="no-referrer">
+  <meta name="robots" content="noindex, nofollow">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' 'unsafe-inline'; style-src 'unsafe-inline'; connect-src 'self'; frame-src 'self' blob:; img-src data: blob:; base-uri 'none'; object-src 'none'">
+  <title>团队看板 · 1222.1</title>
+  <link rel="icon" href="data:,">
+  <style>
+    :root { color-scheme: light; font-family: Inter, "PingFang SC", system-ui, sans-serif; color: #17314b; background: #f2f6fb }
+    * { box-sizing: border-box }
+    body { margin: 0; min-height: 100dvh; display: grid; place-items: center }
+    main { width: min(28rem, calc(100% - 2rem)); padding: 2rem; background: #fff; border: 1px solid #d8e3ef; border-radius: 1rem }
+    h1 { margin: 0 0 .75rem; font-size: 1.35rem }
+    p { margin: 0; line-height: 1.65; color: #425a72 }
+    iframe { position: fixed; inset: 0; width: 100%; height: 100%; border: 0; background: #fff }
+  </style>
+  <script src="viewer.js?v=3" defer></script>
+</head>
+<body>
+  <main id="entry">
+    <h1>团队看板</h1>
+    <p id="status" role="status">正在检查访问链接…</p>
+  </main>
+  <iframe id="dashboard" title="管理看板" allow="clipboard-write; fullscreen" allowfullscreen referrerpolicy="no-referrer" hidden></iframe>
+</body>
+</html>
